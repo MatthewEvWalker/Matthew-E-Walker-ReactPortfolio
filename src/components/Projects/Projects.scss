@@ -1,219 +1,278 @@
+@use '../../styles/tokens' as *;
+
+// ===========================================================================
+//  Projects page
+//
+//  A responsive grid of self-contained cards. The old layout put every
+//  description in a left column and every screenshot in a right grid, so
+//  nothing visually connected a project to its own image.
+// ===========================================================================
+
 .projects-page {
-    .text-area {
-        // background-color: green;
-        position: absolute;
-        left: 10%;
-        top: 47%;
-        transform: translateY(-50%);
-        width: 35%;
-        vertical-align: middle;
-        display: table-cell;
-        max-height: 90%;
+  &.container {
+    @include page-shell;
+  }
 
-        h1 {
-            color: white;
-            font-family: 'Coolvetica';
-            font-size: 60px;
-            margin-bottom: 15px;
-            font-weight: 400;
-            margin-top: 0;
-            // position: absolute;
-            left: 10px;
+  // -------------------------------------------------------------------------
+  //  Header
+  // -------------------------------------------------------------------------
+  .page-header {
+    margin-bottom: 48px;
 
-            &::before {
-                content: '';
-                position: absolute;
-                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-                font-size: 18px;
-                opacity: 0.6;
-                margin-top: -10px;
-                left: -10px;
-                line-height: 18px;
-            }
-
-            &::after {
-                content: '';
-                position: absolute;
-                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-                font-size: 18px;
-                left: -30px;
-                opacity: 0.6;
-                margin-top: -10px;
-                line-height: 18px;
-                bottom: -20px;
-                margin-left: 20px;
-            }
-        }
-
-        .top-p {
-            font-size: 20px;
-            color: rgb(237, 247, 253);
-            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-weight: 400;
-            // min-width: fit-content;
-            animation: pulse 1.5s;
-        }
-    
-        h2 {
-            color: #fff;
-            margin: 0;
-            font-size: 40px;
-            font-family: 'Coolvetica';
-            letter-spacing: 2px;            
-            font-weight: 400;
-            min-width: fit-content;
-            animation: pulse 1.5s;
-
-            &:nth-of-type(1) {
-                animation-delay: 1s;
-            }
-
-            &:nth-of-type(2) {
-                animation-delay: 1.3s;
-            }
-            
-            &:nth-of-type(3) {
-                animation-delay: 1.6s;
-            }
-
-            &:nth-of-type(4) {
-                animation-delay: 1.9s;
-            }
-
-            &:nth-of-type(5) {
-                animation-delay: 2.2s;
-            }
-        }
-
-        p {
-            margin: 10px;
-            color: #8be7f7;
-            font-size: 18px;
-            // color: white;
-            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-weight: 200;
-            min-width: fit-content;
-            animation: pulse 1.5s;
-
-            &:nth-of-type(1) {
-                animation-delay: 1s;
-            }
-
-            &:nth-of-type(2) {
-                animation-delay: 1.3s;
-            }
-            
-            &:nth-of-type(3) {
-                animation-delay: 1.6s;
-            }
-
-            &:nth-of-type(4) {
-                animation-delay: 1.9s;
-            }
-
-            &:nth-of-type(5) {
-                animation-delay: 2.2s;
-            }
-        }
+    h1 {
+      color: #fff;
+      font-family: $font-display;
+      font-size: $fs-h1;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 14px;
     }
 
-
-    .github-icons {
-        position: absolute;
-        top: 87%;
-        left: 1%;
-        width: 23%;
-        display: block;
-        padding: 0;
-        // text-align: center;
-        margin: 0;
-        font-size: 35px;
-        line-height: 16px;
-        color: black;
-
-        &:hover svg {
-            color: #0077B6;
-        }
+    .lead {
+      font-family: $font-body;
+      font-size: $fs-lead;
+      line-height: 1.55;
+      color: $cyan-100;
+      max-width: 55ch;
+      margin: 0;
     }
-    
-    .password-gen-github {
-        position: absolute;
-        top: 87%;
-        left: 1%;
-        width: 23%;
-        display: block;
-        padding: 0;
-        // text-align: center;
-        margin: 0;
-        font-size: 35px;
-        line-height: 16px;
-        color: white;
+  }
 
-        &:hover svg {
-            color: #0077B6;
-        }
+  // -------------------------------------------------------------------------
+  //  Card grid
+  //
+  //  auto-fit + minmax means the column count follows the available width on
+  //  its own — no breakpoint per screen size.
+  // -------------------------------------------------------------------------
+  .project-grid {
+    display: grid;
+    // Wider minimum on large screens so cards don't stretch to fill a 1400px
+    // row; the columns still reflow on their own as width shrinks.
+    grid-template-columns: repeat(auto-fit, minmax(clamp(330px, 27vw, 460px), 1fr));
+    gap: 32px;
+  }
+
+  .project-card {
+    @include card;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    &:hover,
+    &:focus-within {
+      transform: translateY(-6px);
+      background: $card-bg-hover;
+      border-color: $card-border-hover;
+      box-shadow: $card-shadow-hover;
+    }
+  }
+
+  .project-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.25);
+    border-bottom: 1px solid $card-border;
+    // As on the About cards: a column flex child won't shrink below its
+    // content unless told to, and these screenshots are large.
+    flex: 0 0 auto;
+    min-height: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      // `top` keeps the header of each screenshot in frame rather than
+      // centring on some arbitrary middle band of the page.
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+  }
+
+  .project-card:hover .project-media img {
+    transform: scale(1.04);
+  }
+
+  // For logos rather than screenshots: fit the whole mark inside the tile
+  // instead of cropping it. The tile's background colour is set per project
+  // to match the artwork, so the letterboxing is invisible.
+  .project-media--contain {
+    img {
+      object-fit: contain;
+      object-position: center;
+      padding: 16px;
+    }
+  }
+
+  .project-card:hover .project-media--contain img {
+    // A logo swelling on hover looks like a mistake; screenshots can zoom.
+    transform: none;
+  }
+
+  // Stand-in tile for projects with no screenshot yet, so a card without an
+  // image still looks deliberate instead of broken. Drop a screenshot into
+  // the project's `image` field and this is replaced automatically.
+  .project-media--placeholder {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 119, 182, 0.55),
+      rgba(5, 32, 43, 0.9)
+    );
+
+    span {
+      font-family: $font-display;
+      font-size: clamp(48px, 5vw, 72px);
+      letter-spacing: 4px;
+      color: rgba(202, 240, 248, 0.85);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  .project-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1; // keeps the link row aligned across cards of differing text length
+    padding: 24px;
+
+    // Nested here on purpose: `.project-body p` would otherwise out-specify a
+    // top-level `.project-role` rule and override the sizing.
+    .project-role {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: $font-body;
+      font-size: $fs-tag;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      // Warm accent, so a leadership credit reads differently from the cool
+      // cyan tech tags further down the card.
+      color: #ffd6a8;
+      background: rgba(249, 140, 61, 0.16);
+      border: 1px solid rgba(249, 140, 61, 0.45);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin: 0 0 12px;
     }
 
-    .text-animate-hover {
-        &:hover {
-            animation: rubberBand 0.5s;
-            color: #00B4D8;
-            cursor: pointer;
-        }
+    h2 {
+      color: #fff;
+      font-family: $font-display;
+      font-size: $fs-h2;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin: 0 0 12px;
     }
 
-    .project-area {
-        position: absolute;
-        right: 5%;
-        width: 45%;
-        height: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(2, 1fr);
-        gap: 30px; 
+    p {
+      font-family: $font-body;
+      font-size: $fs-body;
+      line-height: 1.7;
+      color: $text;
+      margin: 0 0 20px;
+    }
+  }
 
-        .project-1, .project-2, .project-3, .project-4 {
-            position: relative;
-            // display: block;
-            width: 100%;
-            height: 70%;
-            margin-top: 60px;
-            border: 3px solid white;
-            border-radius: 5%;
-            overflow: hidden;
-            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-            // object-fit: none;
+  // -------------------------------------------------------------------------
+  //  Tags
+  // -------------------------------------------------------------------------
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
 
+    li {
+      font-family: $font-body;
+      font-size: $fs-tag;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: $cyan-200;
+      background: rgba(144, 224, 239, 0.1);
+      border: 1px solid rgba(144, 224, 239, 0.28);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+  }
 
-          
+  // -------------------------------------------------------------------------
+  //  Links
+  // -------------------------------------------------------------------------
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto; // pins the row to the bottom of every card
+  }
 
-                &:hover {
-                    cursor: pointer;
-                    transform: scale(1.03);
-                    transition: all 0.5s ease-in-out;
-            }
-        }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: $font-display;
+    font-size: $fs-small;
+    letter-spacing: 1.6px;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: $radius-sm;
+    border: 1px solid $cyan-200;
+    color: $cyan-200;
+    background: transparent;
+    transition: background-color 0.25s ease, color 0.25s ease,
+      border-color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: $cyan-200;
+      color: $navy-900;
     }
 
- 
-    // copilot write code that will make the .hide class appear when the .project-1 class is hovered over
+    // Visible keyboard focus — the old icon-only links gave none at all.
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
 
-      
+    &.primary {
+      background: rgba(144, 224, 239, 0.14);
+    }
+  }
 
-    // .hide {
-    //     position: absolute;
-    //     opacity: 0;
-    //     background-color: red;
-    //     color: black;
-    //     font-size: 20px;
-    //     cursor: pointer;
-      
-    //     &.project-1 {
-    //       &:hover {
-    //         &.hide {
-    //           opacity: 1;
-    //         }
-    //       }
-    //     }
-    //   }
+  .text-animate-hover:hover {
+    animation: rubberBand 0.5s;
+    color: $cyan-400;
+    cursor: pointer;
+  }
+}
+
+// ===========================================================================
+//  Responsive
+// ===========================================================================
+
+@media all and (max-width: 560px) {
+  .projects-page {
+    .project-grid {
+      // Below this width a 330px minimum would overflow the viewport.
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .project-body {
+      padding: 20px;
+    }
+
+    .project-links {
+      // Full-width tap targets rather than two cramped buttons side by side.
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .project-link {
+      justify-content: center;
+    }
+  }
 }

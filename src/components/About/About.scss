@@ -1,255 +1,278 @@
+@use '../../styles/tokens' as *;
+
+// ===========================================================================
+//  About page
+//
+//  Header, then a two-column bio + spinning tech cube, then credential cards.
+//  The page flows normally and scrolls rather than being pinned to one
+//  viewport, which is what broke the old layout on anything but a wide screen.
+// ===========================================================================
+
 .about-page {
+  // Compound selector so this beats `.container` no matter the import order.
+  &.container {
+    @include page-shell;
+  }
 
-.text-area {
-    // margin: auto;
-    // display: flex;
-    position: absolute;
-    left: 10%;
-    // top: 50%;
-    // transform: translateY(-50%);
-    // width: 40%;
-    max-height: 90%;
-    width: 30%;
-}
+  // -------------------------------------------------------------------------
+  //  Header
+  // -------------------------------------------------------------------------
+  .page-header {
+    margin-bottom: 56px;
 
-h1 {
-    color: white;
-    font-family: 'Coolvetica';
-    font-size: 60px;
-    margin-bottom: 15px;
-    font-weight: 400;
-    margin-top: 0;
-    // position: relative;
-    left: 10px;
-
-    // &::before {
-    //     content: '';
-    //     position: absolute;
-    //     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    //     font-size: 18px;
-    //     opacity: 0.6;
-    //     margin-top: -10px;
-    //     left: -10px;
-    //     line-height: 18px;
-    // }
-
-    // &::after {
-    //     content: '';
-    //     position: absolute;
-    //     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    //     font-size: 18px;
-    //     left: -30px;
-    //     opacity: 0.6;
-    //     margin-top: -10px;
-    //     line-height: 18px;
-    //     bottom: -20px;
-    //     margin-left: 20px;
-    // }
-}
-
-p {
-    font-size: 22px;
-    color: white;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-weight: 400;
-    min-width: fit-content;
-    animation: pulse 1.5s;
-
-    &:nth-of-type(1) {
-        animation-delay: 1s;
+    h1 {
+      color: #fff;
+      font-family: $font-display;
+      font-size: $fs-h1;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 14px;
     }
 
-    &:nth-of-type(2) {
-        animation-delay: 1.3s;
+    .lead {
+      font-family: $font-body;
+      font-size: $fs-lead;
+      line-height: 1.55;
+      color: $cyan-100;
+      max-width: 55ch;
+      margin: 0;
     }
-    
-    &:nth-of-type(3) {
-        animation-delay: 1.6s;
+  }
+
+  .section-label {
+    @include section-label;
+  }
+
+  // -------------------------------------------------------------------------
+  //  Bio + cube
+  // -------------------------------------------------------------------------
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+    margin-bottom: 72px;
+  }
+
+  .about-bio {
+    p {
+      font-family: $font-body;
+      font-size: $fs-body;
+      line-height: 1.75;
+      color: $text;
+      margin: 0 0 22px;
+      max-width: 66ch;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
-}
+  }
 
+  .inline-link {
+    color: $orange;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(249, 140, 61, 0.4);
+    transition: color 0.2s ease, border-color 0.2s ease;
 
+    &:hover,
+    &:focus-visible {
+      color: #ffb173;
+      border-bottom-color: #ffb173;
+    }
+  }
 
-.UT-tag {
-    color: #f98c3d;
-}
+  // -------------------------------------------------------------------------
+  //  Spinning tech cube
+  //
+  //  Size is driven by --cube-size; every face transform derives from it, so
+  //  the cube stays square at any size. The old version hard-coded 200px in
+  //  the transform-origin and margins, then clipped the whole thing with
+  //  `overflow: hidden` on the stage.
+  // -------------------------------------------------------------------------
+  .about-stack {
+    --cube-size: clamp(120px, 13vw, 190px);
+    position: sticky;
+    top: 40px;
+  }
 
-.UT-img {
+  .cube-stage {
+    display: grid;
+    place-items: center;
+    // Room for the corners as the cube turns — a cube's diagonal is longer
+    // than its edge, so a tight box would clip it.
+    min-height: calc(var(--cube-size) * 2);
+    perspective: 900px; // gives the rotation real depth
+    // Never set `overflow` here: it would flatten preserve-3d below.
+  }
+
+  .cube {
     position: relative;
-    border: 5px solid #000000;
-    border-radius: 5%;
-    width: 20%;
-    // top: 30%;
-    margin-top: 105px;
-    height: 40%;
-    left: 50%;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    width: var(--cube-size);
+    height: var(--cube-size);
+    transform-style: preserve-3d;
+    animation: spinCube 20s linear infinite;
+  }
 
+  .cube-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--cube-size) * 0.5);
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid $cyan-400;
+    border-radius: 6px;
+    box-shadow: 0 0 20px rgba(0, 180, 216, 0.55);
+  }
+
+  // Faces sit half a cube-width out from the centre, so the cube rotates
+  // around its own middle and no transform-origin hack is needed.
+  .sidePy {
+    transform: translateZ(calc(var(--cube-size) / 2));
+  }
+  .sideHTML {
+    transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2));
+  }
+  .sideCSS {
+    transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2));
+  }
+  .sideReact {
+    transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2));
+  }
+  .sideJS {
+    transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2));
+  }
+  .sideNode {
+    transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2));
+  }
+
+  // -------------------------------------------------------------------------
+  //  Credentials
+  // -------------------------------------------------------------------------
+  .credential-grid {
+    display: grid;
+    // Capped rather than 1fr — with only two cards, `1fr` stretched each one
+    // to half the page and left the images marooned in the middle.
+    grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
+    gap: 28px;
+  }
+
+  .credential-card {
+    @include card;
+    margin: 0;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden; // nothing escapes the card, whatever the image size
 
     &:hover {
-        cursor: pointer;
-        transform: scale(1.05);
-        transition: all 0.5s ease-in-out;
+      transform: translateY(-4px);
+      background: $card-bg-hover;
+      border-color: $card-border-hover;
+      box-shadow: $card-shadow-hover;
     }
-}
+  }
 
-.image-area {
-    position: absolute;
-    right: 5%;
-    top: 12%;
-    // display: flex;
-    // flex-direction: column;
-    // justify-content: center;
-    
-    .boy-scout {
-        border: 5px solid #000000; 
-        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-
-        &:hover {
-            cursor: pointer;
-            transform: scale(1.01);
-            transition: all 0.5s ease-in-out;
-        }
-    }
-
-
-    @media (max-width: 1500px) {
-        .boy-scout {
-          width: 300px;
-          height: 400px;
-        }
-    }
-
-    
-    @media (max-width: 1300px) {
-        .boy-scout {
-          width: 225px;
-          height: 400px;
-        }
-    }
-        
-    @media (max-width: 970px) {
-        .boy-scout {
-          width: 190px;
-          height: 400px;
-        }
-    }
-    
-    @media (max-width: 850px) {
-        .boy-scout {
-          right: 5%;
-          width: 150px;
-          height: 400px;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .boy-scout {
-          width: 200px;
-          height: 150px;
-        }
-      }
-}
-
-.stage-cube-cont {
-    width: 30%;
-    height: 50%;
-    top: 50%;
-    padding-top: 10%;
-    margin-left: 0;
-    position: absolute;
-    right: 25%;
+  .credential-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(210px, 21vw, 330px);
+    // A column flex child gets `min-height: auto`, meaning it refuses to
+    // shrink below its content. Full-size images were forcing this box open
+    // past its height and spilling over the caption below.
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 14px;
     overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: $radius-sm;
+
+    img {
+      display: block;
+      // Sizing the image off the box (rather than max-width/max-height) is
+      // what keeps the box's min-content height out of the equation.
+      width: 100%;
+      height: 100%;
+      // `contain` because these are a landscape certificate and a portrait
+      // photo — cropping either to a shared aspect ratio would ruin it.
+      object-fit: contain;
+      border-radius: 4px;
+    }
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: $font-body;
+  }
+
+  .credential-title {
+    color: #fff;
+    font-size: $fs-small;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .credential-detail {
+    color: $text-muted;
+    font-size: $fs-tag;
+    letter-spacing: 0.4px;
+  }
+
+  .text-animate-hover:hover {
+    animation: rubberBand 0.5s;
+    color: $cyan-400;
+    cursor: pointer;
+  }
 }
 
-.cubeSpin {
-    animation-name: spinCube;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    animation-duration: 10s;
-    transform-style: preserve-3d;
-    transform-origin: 100px 100px 0;
-    margin-left: calc(50% - 100px);
-
-    div {
-        position: absolute;
-        width: 200px;
-        height: 200px;
-        border: 1px solid #00B4D8;
-        background-color: rgba(255, 255, 255, 0.739);
-        font-size: 100px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        box-shadow: 0 0 20px 0px #00B4D8;
-    }
-
-    .sidePy {
-        transform: translateZ(100px);
-    }
-
-    .sideHTML {
-        transform: rotateY(90deg) translateZ(100px);
-    }
-    
-    .sideCSS {
-        transform: rotateY(180deg) rotate(90deg) translateZ(100px);
-    }
-
-    .sideReact {
-        transform: rotateY(270deg) translateZ(100px);
-    }
-
-    .sideJS {
-        transform: rotateX(90deg) rotate(-90deg) translateZ(100px);
-    }
-
-    .sideNode {
-        transform: rotateX(-90deg) rotate(-90deg)translateZ(100px);
-    }
-}
-
+// A steady tilted rotation reads far cleaner than the old multi-axis lurch,
+// and the tilt keeps a top face in view instead of showing edge-on slabs.
 @keyframes spinCube {
-    from, 
-    to {
-        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
-    }
-    25% {
-        transform:  rotateY(-90deg);
-    }
-    33% {
-        transform:  rotateY(-90deg) rotateZ(90deg);
-    }
-    50% {
-        transform:  rotateY(-180deg) rotateZ(90deg);
-    }
-    66% {
-        transform:  rotateY(-270deg) rotateZ(90deg);
-    }
-    83% {
-        transform:  rotateY(90deg);
-    }
+  from {
+    transform: rotateX(-18deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-18deg) rotateY(360deg);
+  }
 }
 
+// ===========================================================================
+//  Responsive
+// ===========================================================================
+
+@media all and (max-width: 1024px) {
+  .about-page {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-stack {
+      position: static;
+      justify-self: center;
+      text-align: center;
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+    }
+  }
 }
-// @keyframes spinCube {
-//     from,
-//     to {
-//       transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
-//     }
-//     16% {
-//       transform: rotateX(0deg) rotateY(-90deg) rotateZ(0deg);
-//     }
-//     33% {
-//       transform: rotateY(-90deg) rotateZ(90deg);
-//     }
-//     50% {
-//       transform: rotateY(-180deg) rotateZ(90deg);
-//     }
-//     66% {
-//       transform: rotateY(-270deg) rotateX(90deg);
-//     }
-//     83% {
-//       transform: rotateX(90deg);
-//     }
-//   }
+
+@media all and (max-width: 560px) {
+  .about-page {
+    .credential-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .credential-media {
+      height: 210px;
+    }
+  }
+}

@@ -1,3 +1,12 @@
+/* Global reset. This lived in Contact.scss, where it still applied to the
+   whole site (CRA bundles every imported stylesheet globally) — a page
+   stylesheet resetting every element on every page. Same rules, honest home. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 html {
   font-size: 60%;
 }

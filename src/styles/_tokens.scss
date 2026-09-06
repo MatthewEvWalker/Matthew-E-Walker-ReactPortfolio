@@ -1,0 +1,102 @@
+// ===========================================================================
+//  Shared design tokens
+//
+//  One place for the palette, type and card treatment so every page looks
+//  like it belongs to the same site. Import with:
+//      @use '../../styles/tokens' as *;
+// ===========================================================================
+
+// ---- Palette --------------------------------------------------------------
+$page-blue: #1c81b4; // page background (set in index.css)
+$navy-900: #05202b;
+$navy-800: #082d3a;
+
+$cyan-100: #caf0f8;
+$cyan-200: #90e0ef;
+$cyan-300: #8be7f7;
+$cyan-400: #00b4d8;
+$cyan-500: #0077b6;
+$orange: #f98c3d;
+
+$text: #eaf7fd;
+$text-muted: #b6d9ea;
+
+// ---- Type -----------------------------------------------------------------
+$font-display: 'Coolvetica', 'Segoe UI', Tahoma, sans-serif;
+$font-body: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+// ---- Fluid type scale -----------------------------------------------------
+// Each size grows with the viewport between a floor and a ceiling, so copy
+// reads comfortably on a laptop and on a large desktop without a stack of
+// breakpoints. The middle vw value does the scaling; the clamp ends stop it
+// getting silly in either direction.
+//
+// px rather than rem on purpose: index.css sets `html { font-size: 60% }`,
+// which would make every rem value here quietly 40% smaller than it looks.
+$fs-h1: clamp(40px, 4.6vw, 76px);
+$fs-h2: clamp(24px, 2vw, 34px);
+$fs-lead: clamp(18px, 1.6vw, 27px);
+$fs-body: clamp(17px, 1.15vw, 21px);
+$fs-small: clamp(14px, 0.95vw, 17px);
+$fs-label: clamp(12px, 0.85vw, 15px);
+$fs-tag: clamp(11px, 0.78vw, 13px);
+
+// ---- Surfaces -------------------------------------------------------------
+$card-bg: rgba(8, 45, 58, 0.72);
+$card-bg-hover: rgba(8, 45, 58, 0.85);
+$card-border: rgba(144, 224, 239, 0.22);
+$card-border-hover: rgba(144, 224, 239, 0.55);
+$card-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+$card-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.36);
+$radius: 14px;
+$radius-sm: 8px;
+
+// ---- Layout ---------------------------------------------------------------
+// The sidebar is fixed at 70px wide; content needs to clear it.
+$sidebar-clear: 110px;
+$mobile-nav: 936px; // below this the sidebar becomes a top bar
+
+// ---------------------------------------------------------------------------
+//  Page shell
+//
+//  Overrides `.container` (absolutely positioned, locked to 90% viewport
+//  height) so a page can grow with its content and scroll instead. Written as
+//  a compound selector at the call site so it beats `.container` regardless of
+//  stylesheet order.
+// ---------------------------------------------------------------------------
+@mixin page-shell {
+  position: relative;
+  top: 0;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 64px 48px 96px $sidebar-clear;
+
+  @media all and (max-width: $mobile-nav) {
+    padding: 32px 20px 72px;
+  }
+}
+
+// A small uppercase label used above sections.
+@mixin section-label {
+  font-family: $font-body;
+  font-size: $fs-label;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: $cyan-200;
+  opacity: 0.85;
+  margin: 0 0 18px;
+}
+
+// The standard card surface.
+@mixin card {
+  background: $card-bg;
+  border: 1px solid $card-border;
+  border-radius: $radius;
+  box-shadow: $card-shadow;
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease, background-color 0.25s ease;
+}
