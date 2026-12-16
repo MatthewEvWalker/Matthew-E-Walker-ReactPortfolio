@@ -14,6 +14,7 @@ import workDay from '../../assets/images/work-day-scheduler.png';
 import password from '../../assets/images/password-gen.png';
 import longhornLoop from '../../assets/images/longhorn-loop.png';
 import flightsense from '../../assets/images/flightsense.png';
+import stockdesk from '../../assets/images/stockdesk.png';
 
 // Initials for the placeholder tile on projects with no screenshot yet.
 const initialsOf = (title) =>
@@ -82,8 +83,11 @@ const projects = [
   },
   {
     title: 'StockDesk',
+    pinned: true,
     description:
       'A stock research desk with watchlists, live prices, quarterly charts from SEC EDGAR filings and editable five-year bull, base and bear projections. It ships with its own MCP server, so Claude can read the same watchlists, market data and projections as the web app and work on them alongside me.',
+    image: stockdesk,
+    alt: "Screenshot of the StockDesk dashboard, showing watchlists of stocks with live prices and the day's movers",
     tags: ['Next.js', 'TypeScript', 'MCP', 'MongoDB', 'Recharts'],
     demo: null,
     repo: null, // private repo
