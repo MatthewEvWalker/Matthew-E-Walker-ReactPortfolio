@@ -58,7 +58,7 @@ const projects = [
     description:
       'A team of AI agents that estimates the risk of a U.S. domestic flight arriving 15+ minutes late, then explains why. Final project for my Unstructured Data course, built by a team of four over 92,780 flights from 2024. I built the retrieval layer over 488 FAA weather advisories (shorthand expansion, TF-IDF search and a rule-based classifier), blind-graded the evaluation answers, and built and deployed the FastAPI and React app. Agent explanations scored 4.4 to 4.7 out of 5 on evidence, against 1.7 for a plain LLM.',
     image: flightsense,
-    alt: 'Screenshot of the FlightSense app asking whether a flight will be late',
+    alt: "Screenshot of FlightSense: six agents ringed around a hub reading 26 per cent chance of arriving late, each marked as raising or lowering the risk",
     tags: ['Python', 'AI Agents', 'RAG', 'Gemini', 'FastAPI', 'React'],
     demo: 'https://flightsenseagents.vercel.app',
     repo: 'https://github.com/MatthewEvWalker/flightsense_agents',
