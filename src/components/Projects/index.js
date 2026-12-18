@@ -15,6 +15,7 @@ import password from '../../assets/images/password-gen.png';
 import longhornLoop from '../../assets/images/longhorn-loop.png';
 import flightsense from '../../assets/images/flightsense.png';
 import stockdesk from '../../assets/images/stockdesk.png';
+import clearday from '../../assets/images/clearday.png';
 
 // Initials for the placeholder tile on projects with no screenshot yet.
 const initialsOf = (title) =>
@@ -91,6 +92,21 @@ const projects = [
     tags: ['Next.js', 'TypeScript', 'MCP', 'MongoDB', 'Recharts'],
     demo: null,
     repo: null, // private repo
+  },
+  {
+    title: 'ClearDay',
+    role: 'UT Austin AI Studio',
+    pinned: true,
+    description:
+      'A PDF accessibility service for UT Austin faculty: upload an untagged PDF and get back screen-reader-usable editions with a conformance report scored 0 to 100. Extraction handles text, columns, tables and OCR for scans, then a model fixes reading order, marks table header cells and writes alt text. It never writes HTML or PDF itself: it calls a fixed set of tools that patch one shared document representation, so deterministic code owns every export and a single correction reaches all three editions. Those are tagged HTML, a same-look PDF/UA-1 file and a reflowed easy-read PDF, each validated with veraPDF. Runs on ECS Fargate behind CloudFront with DynamoDB and S3, all defined in Terraform.',
+    image: clearday,
+    alt: 'Screenshot of ClearDay asking what to convert, offering a digital PDF or handwritten notes',
+    tags: ['Next.js', 'TypeScript', 'AWS', 'Terraform', 'PDF/UA', 'WCAG 2.1 AA'],
+    // Entra ID SSO fronts the whole app, so this opens a UT sign-in for
+    // anyone without an EID. Labelled as such rather than as a live demo.
+    demo: 'https://clearday-test.aistudio.utexas.edu/',
+    demoLabel: 'Open with UT EID',
+    repo: null, // private UT Austin AI Studio repository
   },
   {
     title: 'Trade Alert Agent',
@@ -299,6 +315,7 @@ const Projects = () => {
             mediaBackground,
             tags,
             demo,
+            demoLabel,
             repo,
           } = project;
           const pinnedHere = isPinned(project);
@@ -368,7 +385,7 @@ const Projects = () => {
                     rel="noreferrer"
                   >
                     <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-                    <span>Live demo</span>
+                    <span>{demoLabel || 'Live demo'}</span>
                   </a>
                 )}
 

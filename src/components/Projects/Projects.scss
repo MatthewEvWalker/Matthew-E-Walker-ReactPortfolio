@@ -76,9 +76,10 @@
   // -------------------------------------------------------------------------
   .project-grid {
     display: grid;
-    // Wider minimum on large screens so cards don't stretch to fill a 1400px
-    // row; the columns still reflow on their own as width shrinks.
-    grid-template-columns: repeat(auto-fit, minmax(clamp(330px, 27vw, 460px), 1fr));
+    // A flat 330px minimum: inside the 1400px shell that lets three cards
+    // share a row on a desktop, where the old clamp (up to 460px) only ever
+    // allowed two. The count still falls to two, then one, as width shrinks.
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
     gap: 32px;
   }
 
